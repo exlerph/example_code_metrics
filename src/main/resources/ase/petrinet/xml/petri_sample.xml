@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PetriNet xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:noNamespaceSchemaLocation="petri.xsd">
+	<Place label="P1" xPos="10" yPos="10" initialTokens="2" />
+	<Place label="P2" xPos="10" yPos="60" initialTokens="2" />
+	<Place label="P3" xPos="100" yPos="40" initialTokens="0" />
+	<Transition label="T1" xPos="70" yPos="20">
+		<From places="P1 P2" />
+		<To places="P3" />
+	</Transition>
+	<Transition label="T2" xPos="70" yPos="70">
+		<From places="P1 P2" />
+		<To places="P3" />
+	</Transition>
+	<Transition label="T3" xPos="0" yPos="45">
+		<From places="P3" />
+		<To places="P1 P2" />
+	</Transition>
+</PetriNet>
+

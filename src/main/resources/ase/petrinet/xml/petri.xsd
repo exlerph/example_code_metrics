@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified">
+  <xs:element name="PetriNet">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="Place"/>
+        <xs:element minOccurs="0" maxOccurs="unbounded" ref="Transition"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Place">
+    <xs:complexType>
+      <xs:attributeGroup ref="attlist.Place"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="attlist.Place">
+    <xs:attribute name="label" type="xs:ID"/>
+    <xs:attribute name="xPos"/>
+    <xs:attribute name="yPos"/>
+    <xs:attribute name="initialTokens" default="0"/>
+  </xs:attributeGroup>
+  <xs:element name="Transition">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="From"/>
+        <xs:element ref="To"/>
+      </xs:sequence>
+      <xs:attributeGroup ref="attlist.Transition"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="attlist.Transition">
+    <xs:attribute name="label" type="xs:ID"/>
+    <xs:attribute name="xPos"/>
+    <xs:attribute name="yPos"/>
+  </xs:attributeGroup>
+  <xs:element name="From">
+    <xs:complexType>
+      <xs:attributeGroup ref="attlist.From"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="To">
+    <xs:complexType>
+      <xs:attributeGroup ref="attlist.To"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="attlist.From">
+    <xs:attribute name="places" type="xs:IDREFS"/>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="attlist.To">
+    <xs:attribute name="places" type="xs:IDREFS"/>
+  </xs:attributeGroup>
+</xs:schema>
